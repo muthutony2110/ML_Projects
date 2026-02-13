@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ESE Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>ESE Marks Prediction</h2>
+
+    <form method="POST">
+        <label>Attendance (%)</label>
+        <input type="number" name="attendance" required>
+
+        <label>MSE Marks</label>
+        <input type="number" name="mse" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction is not none %}
+        <div class="result">
+            Predicted ESE Marks: <b>{{ prediction | round(2) }}</b>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
